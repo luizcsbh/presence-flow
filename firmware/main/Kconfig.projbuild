@@ -1,0 +1,53 @@
+menu "PresenceFlow — Configurações do Projeto"
+
+    menu "Rede Wi-Fi"
+
+        config WIFI_SSID
+            string "SSID da rede Wi-Fi"
+            default "MINHA_REDE"
+            help
+                Nome (SSID) da rede Wi-Fi à qual o ESP32 deve se conectar.
+                Configure via 'idf.py menuconfig' ou defina em sdkconfig.defaults.
+                Nunca commite as credenciais reais — use sdkconfig.defaults apenas
+                com valores placeholder e configure o sdkconfig localmente.
+
+        config WIFI_PASSWORD
+            string "Senha da rede Wi-Fi"
+            default ""
+            help
+                Senha WPA2 da rede Wi-Fi.
+                Deixe em branco para redes abertas.
+                Configure via 'idf.py menuconfig' ou exporte como variável de
+                ambiente antes do build:
+                  export CONFIG_WIFI_SSID="minha_rede"
+                  export CONFIG_WIFI_PASSWORD="minha_senha"
+
+        config WIFI_MAX_RETRY
+            int "Número máximo de tentativas de reconexão"
+            default 5
+            range 1 20
+            help
+                Quantas vezes o firmware tentará reconectar ao Wi-Fi
+                antes de desistir e sinalizar falha.
+
+    endmenu  # Rede Wi-Fi
+
+    menu "Broker MQTT"
+
+        config MQTT_BROKER_URL
+            string "URL do broker MQTT"
+            default "mqtt://localhost:1883"
+            help
+                URL completa do broker MQTT no formato mqtt://host:porta
+                Exemplo: mqtt://192.168.1.100:1883
+
+        config MQTT_TOPIC_PREFIX
+            string "Prefixo dos tópicos MQTT"
+            default "presence"
+            help
+                Prefixo usado nos tópicos publicados pelo ESP32.
+                Exemplo: 'presence' resulta em tópicos como 'presence/data'.
+
+    endmenu  # Broker MQTT
+
+endmenu  # PresenceFlow
