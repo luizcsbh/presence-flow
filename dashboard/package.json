@@ -11,7 +11,7 @@
   "dependencies": {
     "apexcharts": "^5.13.0",
     "autoprefixer": "^10.5.0",
-    "axios": "^1.16.1",
+    "axios": "^1.18.0",
     "pinia": "^3.0.4",
     "postcss": "^8.5.15",
     "socket.io-client": "^4.8.3",
